@@ -21,6 +21,8 @@ This is the base template upon which all other elements are built. The UIElement
 ### .txt declaration:
 `[NOT APPLICABLE]`
 
+***
+
 # List of UIElement properties
 x - [float] element's horizontal position. counted from the left, in pixels.  
 y - [float] element's vertical position. counted from the top, in pixels.  
@@ -30,7 +32,7 @@ scale - [float] element's combined x and y scale.
 sx - [float] element's horizontal scale.  
 sy - [float] element's vertical scale.  
 userdata - custom data is stored here. the specifics of custom properties are explained here.  
-tag - [char] tag by which an element can be accessed from custom functions. separate multiple tags using commas.  
+tag - [char] tag by which an element can be accessed from later in code. separate multiple tags using commas.  
 
 # Default UIElement property values
 
