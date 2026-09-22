@@ -242,7 +242,8 @@ Spinning UIImage with optional blending and customizable rotation speed (measure
 ***
 
 ## UIParticle
-### Element which acts as a layer on which you can spawn particles. Doesn’t do anything by itself, has to be accessed later in code.
+### Description
+Element which acts as a layer on which you can spawn particles. Doesn’t do anything by itself, has to be accessed later in code.
 
 ### .txt declaration
 particle tag=“???”
