@@ -70,10 +70,10 @@ The shadow layer behind most popups - black rectangle with a customisable opacit
 ### Description
 Basic image element. Displays the image at an index of your choosing, with adjustable scale and tint. The displayed image can be changed at any time by modifying its sprite index and/or spritesheet index. Base dimensions are identical to that of the image at the provided index.
 
-### .txt definition:
+### .txt definition
 `image x=? y=? id=? sheet=? scale=? sx=? sy=? tint=?`
 
-### related functions:
+### Related functions
 `ui_create_image(UIScreen *screen)` - creates a UIImage struct and returns a pointer to it.
 `ui_image_set_tint(UIImage *image, u32 color)` - sets the provided UIImage's tint to provided C2D_Color32.
 `ui_image_clear_tint(UIImage *image)` - resets the image's tint.
@@ -85,13 +85,177 @@ Basic image element. Displays the image at an index of your choosing, with adjus
 ### Description
 Draws a window (9 slice) of target style at target position with target dimensions. Can be tinted to any colour and opacity. The style can also be changed at any time by modifying the window's atlas. 
 
-### .txt definition: 
+### .txt definition
 `windows x=? y=? w=? h=? style=? tint=??????`
 
+### Related functions
+`ui_create_window(UIScreen *screen)` - Creates a UIWindow struct and returns its pointer.
+`ui_window_set_tint(UIWindow *window, u32 color)` - Sets window's tint to provided C2D_Color32.
+`ui_window_set_atlas(UIWindow *window, int index)` - Sets atlas (style) of the target window. For a table of currently existing ones, click here.
+
+***
+
+## UIButton
+### Description
+Interactive UIImage which can be assigned keybinds, a set of actions, display text of your choosing at a scale of your choosing, and can carry custom data. 
+Buttons can choose from a set of two hover animations: scaling up and sliding downwards. 
+They can also be assigned custom userdata - which is available in their properties once loaded. 
+
+### .txt definition
+`button x=? y=? id=? sheet=? scale=? sx=? sy=? keyBinds=?,? actions=“???”,”???” text=“???” textScale=? custom=[variablename=???]`
+
+### Related functions
+
+`ui_button_set_image(UIButton *button, int sprite_index, int sheet)` - sets the image of target button to the one under the provided index and spritesheet
+`ui_button_set_text(UIButton *button, char *text)` - sets the text of a button to provided string. 
+
+***
+
+## UIWindowButton
+## Description
+Interactive UIWindow which can be assigned keybinds, a set of actions, display text of your choosing at a scale of your choosing, and can carry custom data.
+Buttons can be assigned custom userdata - which is available in their properties once loaded. 
+
+### .txt definition:
+windowbutton x=? y=? style=? w=? h=? keyBinds=?,? actions=“???”,”???” text=“???” textScale=? custom=[variablename=???]
+
 ### Related functions: 
-`ui_create_window(UIScreen *screen) - creates a UIWindow struct and returns its pointer.`
-`ui_window_set_tint(UIWindow *window, u32 color) - sets window's tint to provided C2D_Color32.`
-`ui_window_set_atlas(UIWindow *window, int index) - sets atlas (style) of the target window. for a table of currently existing ones, click here.`
+
+`ui_button_set_image(UIButton *button, int sprite_index, int sheet)` - sets the image of target button to the one under the provided index and spritesheet.
+`ui_button_set_text(UIButton *button, char *text)` - sets the text of a button to provided string. 
+
+***
+
+## UICheckbox
+### Description
+UIButton which can be checked/unchecked. Executes a chosen action upon use.
+
+### .txt definition:
+checkbox x=? y=? tag=“???” scale=? sx=? sy=? actions=“???”
+
+### Related functions:
+
+ui_checkbox_set_checked(UICheckbox *checkbox, bool checked) - sets the state of the checkbox.
+ui_checkbox_create(UIContext *ctx) - creates a UICheckbox struct and returns its pointer.
+
+***
+
+## UIColor
+### Description
+UIButton which displays the color at index of your choice. Used exclusively in the icon kit.
+
+### .txt declaration
+`colorbutton x=? y=? scale=? sx=? sy=? actions=“???”,”???”`  
+  
+### Related functions:
+  
+`ui_color_button_set_index(UIColor *e, int index, int color_index)` - sets color button to target color index.
+`ui_create_color_button(UIContext *ctx)` - creates UIColor struct and returns its pointer.
+
+***
+
+## UILabel
+### Description
+General purpose text element. Displays text of your choice with font and alignment of your choice. If a width is defined, the displayed text will automatically be scaled to fit within it.
+  
+### .txt declaration
+`label x=? y=? w=? scale=? sx=? sy=? tag=“???” text=“???” font=?`  
+  
+### Related functions:
+`ui_label_set_text(UILabel *label, char *text)` - sets label’s text to that of the provided char.
+`ui_create_label(UIContext *ctx)` - creates UILabel struct and returns its pointer.
+
+***
+
+## UITextbox
+### Description
+Text input field. Brings up the 3DS’ system keyboard upon activation, input length limit and placeholder message can be customised. Typed text also scales to fit the element’s width.  
+
+### .txt definition: 
+`textbox x=? y=? w=? limit=? title=“???” tag=“???” actions="???”`  
+
+### related functions:
+`ui_create_textbox(UIContext *ctx)` - creates UITextbox struct and returns its pointer.  
+
+***
+
+## UIList
+### Description
+Vertically scrollable list element. All subelements of a list are treated as its entries, each one being positioned immediately after the previous. The list’s background color can also be set to any value of your choice.
+
+### Related functions:
+`ui_create_list(UIContext *ctx)` - creates UIList struct and returns its pointer
+`ui_reset_list(UIList *list)` - destroys all current list entries.
+`ui_list_add(UIList* list, UIElement* entry)` - adds target UIElement to UIList.
+
+***
+
+## UIIcon
+### Description
+Player icon element. Used in the icon kit as well as in official server comments. Can display any 1.0-2.2 player icon with or without glow, in every color, in every gamemode. Can also display a selection  IDs of the target icons match that of actual gd, colors don’t. To convert a Geometry Dash color index to a GD3DS one, use the gd_to_gd3ds_color_table LUT located within the palette_kit.c menu file.
+
+### .txt definition
+`icon x=? y=? scale=? gamemode=? id=? hoverFactor=? p1_color=?????? p2_color=?????? glow_color=?????? glow=true/false` 
+
+### related functions:
+`ui_icon_set_selected(UIIcon *icon, bool selected)` - sets the icons ‘selected’ status.
+`ui_icon_set_gamemode_index(UIIcon *icon, int gamemode, int index)` - sets the gamemode and icon index of an UIIcon
+`ui_icon_set_p1(UIIcon *icon, u32 color)` - sets the color of the UIIcon’s p1 layer.
+`ui_icon_set_p2(UIIcon *icon, u32 color)` - sets the color of the UIIcon’s p2 layer.
+`ui_icon_set_glow(UIIcon *icon, u32 color)` - sets the color of the UIIcon’s glow layer.
+
+## UIProgressBar
+### Description
+Progress bar. Has several border styles to choose from as well as a customisable main bar color.  
+
+### .txt declaration
+progressbar x=? y=? scale=? max_value=? style=? tag="???"
+
+### Related functions
+`ui_create_progress_bar(UIScreen *screen)` - creates UIProgressBar struct and returns its pointer.
+
+***
+
+## UISlider
+### Description
+UIProgressBar with added slider functionality. 
+
+### .txt declaration
+`slider x=? y=? scale=? max_value=? style=? tag="???"`
+
+### Related functions
+`ui_create_slider(UIScreen *screen)` - creates UISlider struct and returns its pointer.
+`ui_slider_get_percent(UISlider *e)` - [float] returns current value of slider.
+`ui_slider_set_value(UISlider *e, float value)` - sets slider to target value.
+
+***
+
+## UISpinner
+### Description
+Spinning UIImage with optional blending and customizable rotation speed (measured in pixels/second).
+
+### .txt definition
+`spinner x=? y=? id=? sheet=? scale=? sx=? sy=? tint=? blending=true/false speed=?`
+
+### Related functions:
+
+`ui_create_spinner(UIScreen *screen)` - creates UISpinner struct and returns its pointer.
+
+***
+
+## UIParticle
+### Element which acts as a layer on which you can spawn particles. Doesn’t do anything by itself, has to be accessed later in code.
+
+### .txt definition
+particle tag=“???”
+
+***
+
+## UIUseEffect
+Element which acts as a layer on which you can spawn circle effects. Doesn’t do anything by itself, has to be accessed later in code.
+
+### .txt definition
+`useeffect tag=“???”`
 
 # List of UIElement properties
 * x - [float] element's horizontal position. counted from the left, in pixels.  
@@ -107,8 +271,12 @@ Draws a window (9 slice) of target style at target position with target dimensio
 * opacity - [float] element' target opacity.  
 * darkenTime - [float] how long it takes a UIDarken to reach its target opacity, measured in seconds.  
 * id: [int] index of target image in its corresponding spritesheet. you can check an image's index by copying its name from the gfx folder and checking what (line number - 2) said name is located at in the appropriate spritesheet's .t3s file.  
-* sheet: [int] index of your desired spritesheet.
+* sheet: [int] index of your desired spritesheet.  
 * style - [int] index of a window's style. 
-
+* keyBinds - one or multiple physical keys to trigger this button, separated by commas. 
+* actions - one or multiple actions that should be executed upon activation. quotes are optional, separate multiple actions with commas.
+* custom - one or multiple custom variables which can be accessed inside the element’s properties. variables are always strings, if a different variable type is desired, you’ll have to convert them manually.
+* text - [char] text to be displayed by an element.
+* textScale - [float] scale of buttons text, if left unset / equal to 0, text will be shrunk to fit automatically.
 # Default UIElement property values
 
