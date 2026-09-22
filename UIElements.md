@@ -104,11 +104,11 @@ Draws a window (9 slice) of target style at target position with target dimensio
 * userdata - custom data is stored here. the specifics of custom properties are explained here.  
 * tag - [char] tag by which an element can be accessed from later in code. separate multiple tags using commas.  
 * tint - [char] color to which the element should be tinted. can be provided in the following formats: #RRGGBB, #RRGGBBAA, rr,gg,bb and rr,gg,bb,aa.  
-*opacity - [float] element' target opacity.  
-*darkenTime - [float] how long it takes a UIDarken to reach its target opacity, measured in seconds.  
-*id: [int] index of target image in its corresponding spritesheet. you can check an image's index by copying its name from the gfx folder and checking what (line number - 2) said name is located at in the appropriate spritesheet's .t3s file.  
-*sheet: [int] index of your desired spritesheet.
-*style - [int] index of a window's style. 
+* opacity - [float] element' target opacity.  
+* darkenTime - [float] how long it takes a UIDarken to reach its target opacity, measured in seconds.  
+* id: [int] index of target image in its corresponding spritesheet. you can check an image's index by copying its name from the gfx folder and checking what (line number - 2) said name is located at in the appropriate spritesheet's .t3s file.  
+* sheet: [int] index of your desired spritesheet.
+* style - [int] index of a window's style. 
 
 # Default UIElement property values
 
