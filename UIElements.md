@@ -26,7 +26,7 @@ This is the base template upon which all other elements are built. The UIElement
 ## UIRectangle
 Basic rectangle. Often used as a background for list element entries.
 
-### element's .txt definition:
+### .txt declaration:
 `rectangle x=? y=? w=? h=? tag="???" tint=??????`
 
 ### Related functions:
@@ -40,7 +40,7 @@ Basic rectangle. Often used as a background for list element entries.
 ### Description
 Background gradient. Stretches across the entire screen, is used as the background in most fullscreen menus. If servers are set to the 1.9 GDPS, the texture changes to the one from their client.
 
-### .txt definition:
+### .txt declaration
 `bggradient tint=??????? tag="???"`
 
 ### Related functions: 
@@ -55,7 +55,7 @@ Background gradient. Stretches across the entire screen, is used as the backgrou
 The shadow layer behind most popups - black rectangle with a customisable opacity and fade duration. If desired, position and dimensions can be customised.
 
 
-### .txt definition:
+### .txt declaration
 `darken x=? y=? w=? h=? opacity=? darkenTime=?` 
 
 ### Related functions:
@@ -70,7 +70,7 @@ The shadow layer behind most popups - black rectangle with a customisable opacit
 ### Description
 Basic image element. Displays the image at an index of your choosing, with adjustable scale and tint. The displayed image can be changed at any time by modifying its sprite index and/or spritesheet index. Base dimensions are identical to that of the image at the provided index.
 
-### .txt definition
+### .txt declaration
 `image x=? y=? id=? sheet=? scale=? sx=? sy=? tint=?`
 
 ### Related functions
@@ -85,7 +85,7 @@ Basic image element. Displays the image at an index of your choosing, with adjus
 ### Description
 Draws a window (9 slice) of target style at target position with target dimensions. Can be tinted to any colour and opacity. The style can also be changed at any time by modifying the window's atlas. 
 
-### .txt definition
+### .txt declaration
 `windows x=? y=? w=? h=? style=? tint=??????`
 
 ### Related functions
@@ -101,7 +101,7 @@ Interactive UIImage which can be assigned keybinds, a set of actions, display te
 Buttons can choose from a set of two hover animations: scaling up and sliding downwards. 
 They can also be assigned custom userdata - which is available in their properties once loaded. 
 
-### .txt definition
+### .txt declaration
 `button x=? y=? id=? sheet=? scale=? sx=? sy=? keyBinds=?,? actions=“???”,”???” text=“???” textScale=? custom=[variablename=???]`
 
 ### Related functions
@@ -116,11 +116,10 @@ They can also be assigned custom userdata - which is available in their properti
 Interactive UIWindow which can be assigned keybinds, a set of actions, display text of your choosing at a scale of your choosing, and can carry custom data.
 Buttons can be assigned custom userdata - which is available in their properties once loaded. 
 
-### .txt definition:
+### .txt declaration
 windowbutton x=? y=? style=? w=? h=? keyBinds=?,? actions=“???”,”???” text=“???” textScale=? custom=[variablename=???]
 
-### Related functions: 
-
+### Related functions
 `ui_button_set_image(UIButton *button, int sprite_index, int sheet)` - sets the image of target button to the one under the provided index and spritesheet.
 `ui_button_set_text(UIButton *button, char *text)` - sets the text of a button to provided string. 
 
@@ -130,11 +129,10 @@ windowbutton x=? y=? style=? w=? h=? keyBinds=?,? actions=“???”,”???” te
 ### Description
 UIButton which can be checked/unchecked. Executes a chosen action upon use.
 
-### .txt definition:
+### .txt declaration
 checkbox x=? y=? tag=“???” scale=? sx=? sy=? actions=“???”
 
-### Related functions:
-
+### Related functions
 ui_checkbox_set_checked(UICheckbox *checkbox, bool checked) - sets the state of the checkbox.
 ui_checkbox_create(UIContext *ctx) - creates a UICheckbox struct and returns its pointer.
 
@@ -161,7 +159,7 @@ General purpose text element. Displays text of your choice with font and alignme
 ### .txt declaration
 `label x=? y=? w=? scale=? sx=? sy=? tag=“???” text=“???” font=?`  
   
-### Related functions:
+### Related functions
 `ui_label_set_text(UILabel *label, char *text)` - sets label’s text to that of the provided char.
 `ui_create_label(UIContext *ctx)` - creates UILabel struct and returns its pointer.
 
@@ -171,10 +169,10 @@ General purpose text element. Displays text of your choice with font and alignme
 ### Description
 Text input field. Brings up the 3DS’ system keyboard upon activation, input length limit and placeholder message can be customised. Typed text also scales to fit the element’s width.  
 
-### .txt definition: 
+### .txt declaration
 `textbox x=? y=? w=? limit=? title=“???” tag=“???” actions="???”`  
 
-### related functions:
+### Related functions
 `ui_create_textbox(UIContext *ctx)` - creates UITextbox struct and returns its pointer.  
 
 ***
@@ -183,7 +181,7 @@ Text input field. Brings up the 3DS’ system keyboard upon activation, input le
 ### Description
 Vertically scrollable list element. All subelements of a list are treated as its entries, each one being positioned immediately after the previous. The list’s background color can also be set to any value of your choice.
 
-### Related functions:
+### Related functions
 `ui_create_list(UIContext *ctx)` - creates UIList struct and returns its pointer
 `ui_reset_list(UIList *list)` - destroys all current list entries.
 `ui_list_add(UIList* list, UIElement* entry)` - adds target UIElement to UIList.
@@ -194,7 +192,7 @@ Vertically scrollable list element. All subelements of a list are treated as its
 ### Description
 Player icon element. Used in the icon kit as well as in official server comments. Can display any 1.0-2.2 player icon with or without glow, in every color, in every gamemode. Can also display a selection  IDs of the target icons match that of actual gd, colors don’t. To convert a Geometry Dash color index to a GD3DS one, use the gd_to_gd3ds_color_table LUT located within the palette_kit.c menu file.
 
-### .txt definition
+### .txt declaration
 `icon x=? y=? scale=? gamemode=? id=? hoverFactor=? p1_color=?????? p2_color=?????? glow_color=?????? glow=true/false` 
 
 ### related functions:
@@ -237,7 +235,7 @@ Spinning UIImage with optional blending and customizable rotation speed (measure
 ### .txt definition
 `spinner x=? y=? id=? sheet=? scale=? sx=? sy=? tint=? blending=true/false speed=?`
 
-### Related functions:
+### Related functions
 
 `ui_create_spinner(UIScreen *screen)` - creates UISpinner struct and returns its pointer.
 
@@ -246,7 +244,7 @@ Spinning UIImage with optional blending and customizable rotation speed (measure
 ## UIParticle
 ### Element which acts as a layer on which you can spawn particles. Doesn’t do anything by itself, has to be accessed later in code.
 
-### .txt definition
+### .txt declaration
 particle tag=“???”
 
 ***
@@ -254,7 +252,7 @@ particle tag=“???”
 ## UIUseEffect
 Element which acts as a layer on which you can spawn circle effects. Doesn’t do anything by itself, has to be accessed later in code.
 
-### .txt definition
+### .txt declaration
 `useeffect tag=“???”`
 
 # List of UIElement properties
@@ -274,9 +272,19 @@ Element which acts as a layer on which you can spawn circle effects. Doesn’t d
 * sheet: [int] index of your desired spritesheet.  
 * style - [int] index of a window's style. 
 * keyBinds - one or multiple physical keys to trigger this button, separated by commas. 
-* actions - one or multiple actions that should be executed upon activation. quotes are optional, separate multiple actions with commas.
-* custom - one or multiple custom variables which can be accessed inside the element’s properties. variables are always strings, if a different variable type is desired, you’ll have to convert them manually.
-* text - [char] text to be displayed by an element.
-* textScale - [float] scale of buttons text, if left unset / equal to 0, text will be shrunk to fit automatically.
+* actions - one or multiple actions that should be executed upon activation. quotes are optional, separate multiple actions with commas.  
+* custom - one or multiple custom variables which can be accessed inside the element’s properties. variables are always strings, if a different variable type is desired, you’ll have to convert them manually.  
+* text - [char] text to be displayed by an element.  
+* textScale - [float] scale of buttons text, if left unset / equal to 0, text will be shrunk to fit automatically.  
+* gamemode - [int] index of the target player icon's gamemode. same as in actual Geometry Dash.
+* id (icon) - [int] index of the target player icon. same as in actual Geometry Dash.
+* p1_color - [int] id of the target icon's player 1 color. to convert a Geometry Dash color index to a GD3DS one, use the `gd_to_gd3ds_color_table[]` LUT from `/menus/icon_kit.h`
+* p2_color - [int] id of the target icon's player 2 color. to convert a Geometry Dash color index to a GD3DS one, use the `gd_to_gd3ds_color_table[]` LUT from `/menus/icon_kit.h`
+* glow_color - [int] id of the target icon's glow color. to convert a Geometry Dash color index to a GD3DS one, use the `gd_to_gd3ds_color_table[]` LUT from `/menus/icon_kit.h`
+* glow - [bool] if target icon should have glow.
+* hoverFactor - [float] what scale the element should approach if hovered 
+* max_value - [float] value which a progress bar should approach.
+* color - element's target color.
+* blending - [bool] if element should have blending.
 # Default UIElement property values
-
+(TO BE ADDED)
